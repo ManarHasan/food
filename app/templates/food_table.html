@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Page</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <h1>Food Table</h1>
+    <p>Welcome {{request.session.name}}</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Food</th>
+          <th>Desert</th>
+          <th>Drink</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for food in foods %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{food.main_course}}</td>
+          <td>{{food.desert}}</td>
+          <td>{{food.drink}}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{% url 'edit_food' id=1 food_id=2 %}">Edit Profile</a>
+  </body>
+</html>
